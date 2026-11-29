@@ -30,9 +30,6 @@ export const metadata: Metadata = seo({
   ],
 });
 
-/** The gold thread, as a rule: shadow, core, champagne and back. */
-const THREAD = "linear-gradient(90deg, #7A5A22, #B8893A 25%, #F0E2B4 50%, #B8893A 75%, #7A5A22)";
-
 /** Small uppercase label used for eyebrows across the page. */
 const Eyebrow = ({ children }: { children: string }) => (
   <p className="font-heading text-body-s tracking-[0.2em] text-slate uppercase">{children}</p>
@@ -151,9 +148,8 @@ const AuditWorkbookPage = () => {
             <Reveal delay={0.1}>
               <div
                 id="get"
-                className="relative scroll-mt-6 overflow-hidden rounded-card bg-white p-8 pt-9 shadow-2xl shadow-ink/10 max-md:p-6 max-md:pt-7"
+                className="scroll-mt-6 rounded-card bg-white p-8 shadow-2xl shadow-ink/10 max-md:p-6"
               >
-                <div aria-hidden className="absolute inset-x-0 top-0 h-[3px]" style={{ background: THREAD }} />
                 <AuditWorkbookForm />
               </div>
             </Reveal>
