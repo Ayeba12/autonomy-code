@@ -7,7 +7,7 @@ import { AUDIT_CONTACT_EMAIL, auditWorkbook } from "@/content/audit-workbook";
 type FormState = "idle" | "submitting" | "success" | "error";
 
 const inputClasses =
-  "w-full rounded-xl border border-line bg-white px-4 py-3 text-body-m text-ink placeholder:text-mute";
+  "w-full rounded-xl border border-line bg-white px-4 py-3.5 text-body-m text-ink outline-none transition-colors duration-200 placeholder:text-mute hover:border-ink/30 focus-visible:border-brand-hot focus-visible:ring-2 focus-visible:ring-brand/30";
 
 const contactLink = (
   <a
@@ -111,7 +111,7 @@ export const AuditWorkbookForm = () => {
           name="consent"
           type="checkbox"
           required
-          className="mt-0.5 size-5 shrink-0 cursor-pointer accent-brand-hot"
+          className="mt-0.5 size-5 shrink-0 cursor-pointer accent-brand-hot focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-hot"
         />
         <span>{form.consent}</span>
       </label>
@@ -119,7 +119,7 @@ export const AuditWorkbookForm = () => {
       <button
         type="submit"
         disabled={state === "submitting"}
-        className="inline-flex min-h-12 cursor-pointer items-center justify-center rounded-pill bg-brand px-6 py-3 text-body-m font-medium text-white transition-all duration-350 hover:rounded-2xl hover:bg-brand-hot disabled:cursor-default disabled:opacity-60"
+        className="inline-flex min-h-12 cursor-pointer items-center justify-center rounded-pill bg-brand px-6 py-3 text-body-m font-medium text-white transition-all duration-350 hover:rounded-2xl hover:bg-brand-hot focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:cursor-default disabled:opacity-60"
       >
         {state === "submitting" ? "Please wait..." : form.submit}
       </button>

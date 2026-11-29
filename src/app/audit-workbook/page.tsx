@@ -30,6 +30,9 @@ export const metadata: Metadata = seo({
   ],
 });
 
+/** The gold thread, as a rule: shadow, core, champagne and back. */
+const THREAD = "linear-gradient(90deg, #7A5A22, #B8893A 25%, #F0E2B4 50%, #B8893A 75%, #7A5A22)";
+
 /** Small uppercase label used for eyebrows across the page. */
 const Eyebrow = ({ children }: { children: string }) => (
   <p className="font-heading text-body-s tracking-[0.2em] text-slate uppercase">{children}</p>
@@ -49,6 +52,48 @@ const Sketch = ({ src, alt, className = "" }: { src: string; alt: string; classN
   </div>
 );
 
+const pageClasses =
+  "absolute w-[60%] rounded-md shadow-lg shadow-ink/15 transition-transform duration-700 ease-out-soft";
+
+/**
+ * The workbook as an object: the real cover, with two inside pages fanned
+ * behind it. The pages open a little further on hover.
+ */
+const WorkbookFan = () => {
+  const { cover, pages, caption } = auditWorkbook.preview;
+  return (
+    <figure className="group mx-auto w-full max-w-[440px]">
+      <div className="relative aspect-[5/6]">
+        <Image
+          src={pages[0].src}
+          alt={pages[0].alt}
+          width={910}
+          height={1287}
+          sizes="280px"
+          className={`${pageClasses} top-[9%] left-[1%] -rotate-[8deg] motion-safe:group-hover:-translate-x-2 motion-safe:group-hover:-rotate-[11deg]`}
+        />
+        <Image
+          src={pages[1].src}
+          alt={pages[1].alt}
+          width={910}
+          height={1287}
+          sizes="280px"
+          className={`${pageClasses} top-[7%] right-[1%] rotate-[7deg] motion-safe:group-hover:translate-x-2 motion-safe:group-hover:rotate-[10deg]`}
+        />
+        <Image
+          src={cover.src}
+          alt={cover.alt}
+          width={910}
+          height={1287}
+          sizes="300px"
+          className="absolute top-[12%] left-1/2 w-[64%] -translate-x-1/2 rounded-md shadow-2xl shadow-ink/35"
+        />
+      </div>
+      <figcaption className="mt-2 text-center text-body-s text-slate">{caption}</figcaption>
+    </figure>
+  );
+};
+
 /**
  * /audit-workbook — the Audit workbook, given in return for a name and an
  * email. One job, so the page carries no site menu: the logo leads home
@@ -59,9 +104,21 @@ const AuditWorkbookPage = () => {
 
   return (
     <main className="bg-paper">
-      {/* Hero — ivory inset band: the promise on the left, the form on the right */}
-      <section className="m-2 rounded-card bg-paper-2 pb-16 max-md:pb-10">
-        <div className="container-site">
+      {/* Hero — the promise and the form, over a pencil trail of footprints
+          that runs back along the foot of the band to the first step, in gold. */}
+      <section className="relative m-2 overflow-hidden rounded-card bg-paper-2 pb-[22vw] max-lg:pb-[32vw] max-md:pb-44">
+        <Image
+          src={hero.image.src}
+          alt={hero.image.alt}
+          aria-hidden
+          width={2400}
+          height={1313}
+          preload
+          sizes="(max-width: 767px) 185vw, 100vw"
+          className="pointer-events-none absolute bottom-0 left-0 w-full max-w-none mix-blend-multiply select-none [mask-image:linear-gradient(to_bottom,transparent,black_28%)] max-md:w-[185%]"
+        />
+
+        <div className="relative container-site">
           <header className="flex items-center justify-between gap-6 py-6">
             <Link href="/" aria-label="The Autonomy Code, home">
               <Logo className="h-14 max-md:h-11" />
@@ -74,18 +131,18 @@ const AuditWorkbookPage = () => {
           <div className="grid grid-cols-[1.15fr_0.85fr] items-start gap-14 pt-10 max-lg:grid-cols-1 max-lg:gap-10 max-md:pt-4">
             <Reveal className="flex flex-col gap-7 max-md:gap-5">
               <Tag>{hero.eyebrow}</Tag>
-              <h1 className="text-h2">{hero.title}</h1>
-              <p className="max-w-[620px] text-body-xl text-slate">{hero.lead}</p>
+              <h1 className="text-h2 text-balance">
+                {hero.title.plain} <span className="block text-brand-hot">{hero.title.strong}</span>
+              </h1>
+              <p className="max-w-[600px] text-body-xl text-slate">{hero.lead}</p>
               <p className="text-body-l text-ink">
                 {hero.line.plain} <strong className="font-medium">{hero.line.strong}</strong>
               </p>
-              <ul className="flex flex-wrap gap-2.5">
-                {hero.chips.map((chip) => (
-                  <li
-                    key={chip}
-                    className="rounded-pill border border-ink/20 px-4 py-1.5 font-heading text-body-s text-ink"
-                  >
-                    {chip}
+              <ul className="mt-2 grid max-w-[600px] grid-cols-4 border-t border-ink/20 max-md:grid-cols-2">
+                {hero.facts.map((fact) => (
+                  <li key={fact.label} className="border-b border-ink/20 py-4 pr-4">
+                    <span className="block font-heading text-h4 leading-none text-ink">{fact.figure}</span>
+                    <span className="mt-2 block text-body-s text-slate">{fact.label}</span>
                   </li>
                 ))}
               </ul>
@@ -94,8 +151,9 @@ const AuditWorkbookPage = () => {
             <Reveal delay={0.1}>
               <div
                 id="get"
-                className="scroll-mt-6 rounded-card bg-white p-8 shadow-xl shadow-ink/5 max-md:p-6"
+                className="relative scroll-mt-6 overflow-hidden rounded-card bg-white p-8 pt-9 shadow-2xl shadow-ink/10 max-md:p-6 max-md:pt-7"
               >
+                <div aria-hidden className="absolute inset-x-0 top-0 h-[3px]" style={{ background: THREAD }} />
                 <AuditWorkbookForm />
               </div>
             </Reveal>
@@ -107,7 +165,7 @@ const AuditWorkbookPage = () => {
       <section className="section-pad">
         <div className="container-site">
           <Reveal className="rounded-card-lg bg-ink px-10 py-20 text-center text-paper max-md:px-6 max-md:py-14">
-            <p className="mx-auto max-w-[820px] font-heading text-h3">
+            <p className="mx-auto max-w-[820px] font-heading text-h3 text-balance">
               “{quote.before} <span className="text-brand-soft">{quote.word}</span>.”
             </p>
           </Reveal>
@@ -134,34 +192,47 @@ const AuditWorkbookPage = () => {
         </div>
       </section>
 
-      {/* What is inside — the four phases */}
+      {/* What is inside — the workbook itself stays in view while the four
+          phases are read down the page like a ledger */}
       <section className="bg-white section-pad">
-        <div className="container-site">
-          <Reveal className="max-w-[720px]">
-            <Eyebrow>The workbook</Eyebrow>
-            <h2 className="mt-5 text-h2">{inside.title}</h2>
-            <p className="mt-5 text-body-l text-slate">{inside.lead}</p>
+        <div className="container-site grid grid-cols-[0.8fr_1.2fr] items-start gap-16 max-lg:grid-cols-1 max-lg:gap-10">
+          <Reveal className="sticky top-24 max-lg:static">
+            <WorkbookFan />
           </Reveal>
-          <ol className="mt-12 grid grid-cols-4 gap-5 max-lg:grid-cols-2 max-md:mt-8 max-md:grid-cols-1">
-            {inside.phases.map((phase, i) => (
-              <li key={phase.label} className="h-full">
-                <Reveal delay={i * 0.08} className="h-full">
-                  <article className="flex h-full flex-col rounded-card bg-paper p-7 max-md:p-6">
-                    <div className="flex items-baseline justify-between gap-4">
-                      <span className="font-heading text-h3 leading-none text-brand-hot" aria-hidden>
-                        0{i + 1}
-                      </span>
-                      <span className="font-heading text-body-xs tracking-[0.2em] text-slate uppercase">
-                        {phase.label}
-                      </span>
+
+          <div>
+            <Reveal>
+              <Eyebrow>The workbook</Eyebrow>
+              <h2 className="mt-5 text-h2">{inside.title}</h2>
+              <p className="mt-5 max-w-[560px] text-body-l text-slate">{inside.lead}</p>
+            </Reveal>
+            <ol className="mt-10 border-t border-ink max-md:mt-8">
+              {inside.phases.map((phase, i) => (
+                <li key={phase.label} className="border-b border-line">
+                  <Reveal
+                    y={30}
+                    className="grid grid-cols-[84px_1fr] gap-6 py-8 max-md:grid-cols-1 max-md:gap-3 max-md:py-6"
+                  >
+                    <span className="font-heading text-h3 leading-none text-brand-hot" aria-hidden>
+                      0{i + 1}
+                    </span>
+                    <div>
+                      <p className="font-heading text-body-xs tracking-[0.2em] text-slate uppercase">
+                        {phase.label} · {phase.parts} · {phase.time}
+                      </p>
+                      <h3 className="mt-3 text-h5">{phase.title}</h3>
+                      <p className="mt-3 max-w-[560px] text-body-m text-slate">{phase.body}</p>
                     </div>
-                    <h3 className="mt-8 text-h5">{phase.title}</h3>
-                    <p className="mt-3 text-body-m text-slate">{phase.body}</p>
-                  </article>
-                </Reveal>
-              </li>
-            ))}
-          </ol>
+                  </Reveal>
+                </li>
+              ))}
+            </ol>
+            <Reveal className="mt-10">
+              <Button href="#get" variant="dark">
+                {inside.cta}
+              </Button>
+            </Reveal>
+          </div>
         </div>
       </section>
 
@@ -201,7 +272,7 @@ const AuditWorkbookPage = () => {
           <ol className="mt-12 grid grid-cols-4 gap-8 max-lg:grid-cols-2 max-md:mt-8 max-md:grid-cols-1">
             {how.steps.map((step, i) => (
               <li key={step.title}>
-                <Reveal delay={i * 0.08} className="border-t border-ink pt-5">
+                <Reveal delay={i * 0.08} y={30} className="border-t border-ink pt-5">
                   <span className="font-heading text-h4 leading-none text-brand-hot" aria-hidden>
                     {i + 1}
                   </span>

@@ -20,10 +20,29 @@ export const auditWorkbook = {
   label: "Annual Reset 4.0 · Audit",
   hero: {
     eyebrow: "The Audit workbook",
-    title: "Before you set one goal for next year, look at the year you lived.",
+    title: { plain: "Before you set one goal for next year,", strong: "look at the year you lived." },
     lead: "The Audit workbook takes you through your year in four phases, slowly and honestly, until you can see where your patterns come from.",
     line: { plain: "You are not behind.", strong: "Sometimes you just have not looked." },
-    chips: ["28 pages", "4 phases", "7 parts", "Made to print"],
+    /** The workbook in four figures; the hours are DK's own estimate. */
+    facts: [
+      { figure: "28", label: "pages" },
+      { figure: "4", label: "phases" },
+      { figure: "7", label: "parts" },
+      { figure: "5", label: "hours, across a week" },
+    ],
+    image: {
+      src: "/images/audit/audit-trail.webp",
+      alt: "",
+    },
+  },
+  /** The workbook itself, shown as an object: the cover and two inside pages. */
+  preview: {
+    cover: { src: "/images/audit/workbook-cover.webp", alt: "The Audit workbook cover: Audit, the WAIT Audit, Where am I today?" },
+    pages: [
+      { src: "/images/audit/workbook-page-phase.webp", alt: "An inside page: Phase 1, Clear your head, then check the evidence" },
+      { src: "/images/audit/workbook-page-snapshot.webp", alt: "An inside page: Phase 4, The Snapshot" },
+    ],
+    caption: "The cover and two of its 28 pages.",
   },
   form: {
     title: "Get the Audit workbook",
@@ -54,24 +73,33 @@ export const auditWorkbook = {
   inside: {
     title: "What is inside",
     lead: "Four phases, done over one week. Every part tells you why you are doing it and how.",
+    cta: "Get the workbook",
     phases: [
       {
         label: "Phase 1",
+        parts: "Parts 1 and 2",
+        time: "90 minutes to 2 hours",
         title: "Clear your head, then check the evidence",
         body: "A Mindless Flow to empty your head. Then what you say is important, set beside where your time went, month by month.",
       },
       {
         label: "Phase 2",
+        parts: "Part 3",
+        time: "About 60 minutes",
         title: "The year I lived",
         body: "The year as it went, not the year as planned. Your highlights, what worked, what drained you, and your eight LifeClusters.",
       },
       {
         label: "Phase 3",
+        parts: "Parts 4, 5 and 6",
+        time: "About 90 minutes",
         title: "Go underneath the year",
         body: "Patterns, Signalberg and Trace. You follow one pattern back to the line that holds it in place, and ask who set it.",
       },
       {
         label: "Phase 4",
+        parts: "Part 7",
+        time: "About 45 minutes",
         title: "The Snapshot",
         body: "Your year and its Source, in one place and in your own words. You close by answering one question honestly: HAWFA?",
       },
