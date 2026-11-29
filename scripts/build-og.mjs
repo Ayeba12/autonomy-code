@@ -22,7 +22,7 @@ const fonts = [
   { name: "Inter", data: font("Inter-500.ttf"), weight: 500, style: "normal" },
 ];
 
-const color = { ink: "#000000", slate: "#454545", paper: "#f3ede0", paper2: "#ece4d2", brand: "#b8893a", hot: "#7a5a22" };
+const color = { ink: "#000000", slate: "#454545", paper: "#f3ede0", brand: "#b8893a", hot: "#7a5a22" };
 const THREAD = "linear-gradient(90deg, #7A5A22, #B8893A 25%, #F0E2B4 50%, #B8893A 75%, #7A5A22)";
 
 /** The main pages. `at` is the sharp crop position for the drawing. */
@@ -58,7 +58,7 @@ const titleSize = (title) => (title.includes("\n") ? 72 : title.length > 44 ? 44
 
 /**
  * A document shown as an object: two inside pages fanned behind the cover,
- * on the deeper ivory. `pages` are data URIs: left page, right page, cover.
+ * straight on the card with no box behind it. `pages` are data URIs: left page, right page, cover.
  */
 const sheet = (src, width, left, top, turn, shadow) => ({
   type: "img",
@@ -70,7 +70,7 @@ const sheet = (src, width, left, top, turn, shadow) => ({
   },
 });
 const fan = (pages, width, height) =>
-  h("div", { display: "flex", position: "relative", width, height, borderRadius: 30, overflow: "hidden", backgroundColor: color.paper2 }, [
+  h("div", { display: "flex", position: "relative", width, height }, [
     sheet(pages[0], 262, 20, 92, -8, "0 14px 30px rgba(0,0,0,0.16)"),
     sheet(pages[1], 262, 250, 84, 7, "0 14px 30px rgba(0,0,0,0.16)"),
     sheet(pages[2], 286, 123, 68, 0, "0 26px 50px rgba(0,0,0,0.38)"),
@@ -100,7 +100,7 @@ const card = (c, art, W = 1200, H = 630) =>
         ]),
       ]),
       // The drawing
-      h("div", { display: "flex", flex: 1, borderRadius: 30, overflow: "hidden" }, [
+      h("div", { display: "flex", flex: 1, borderRadius: 30, overflow: Array.isArray(art) ? "visible" : "hidden" }, [
         Array.isArray(art)
           ? fan(art, W - 668, H - 90)
           : { type: "img", props: { src: art, width: W - 668, height: H - 90, style: { width: W - 668, height: H - 90, borderRadius: 30 } } },
