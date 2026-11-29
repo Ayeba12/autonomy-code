@@ -13,6 +13,7 @@ const pages: { path: string; priority: number }[] = [
   { path: "", priority: 1 },
   { path: "/annual-reset", priority: 0.9 },
   { path: "/autonomy-compass", priority: 0.9 },
+  { path: "/audit-workbook", priority: 0.7 },
   { path: "/method", priority: 0.8 },
   { path: "/work-together", priority: 0.8 },
   { path: "/sabi-core", priority: 0.8 },

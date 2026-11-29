@@ -29,6 +29,7 @@ const cards = [
   { key: "default", eyebrow: "The NO GraGra Practice", title: "Autonomy is peace, given structure.", sub: "Coaching and strategy with DK Jonah, Knowledge Architect.", img: "home/hero-peace-given-structure.webp", at: "right" },
   { key: "annual-reset", eyebrow: "This year's theme · Standards", title: "The Annual\nReset 4.0", sub: "27 November, 4 and 5 December 2026 · Online", img: "reset/reset-hero.webp", at: "centre" },
   { key: "autonomy-compass", eyebrow: "The door to the practice", title: "The Autonomy\nCompass", sub: "Twenty-five statements. A Claim Intensive. A written Blueprint.", img: "home/tier-scan.webp", at: "left" },
+  { key: "audit-workbook", eyebrow: "The Audit workbook", title: "Look at the year\nyou lived.", sub: "Four phases. Seven parts. A PDF to print.", img: "reset/reset-move-audit.webp", at: "top" },
   { key: "method", eyebrow: "The Method", title: "Independence is freedom from. Autonomy is ownership of.", sub: "The five pillars of The Autonomy Code.", img: "method/method-hero.webp", at: "left" },
   { key: "work-together", eyebrow: "Work Together", title: "Find your step.", sub: "The whole menu in one calm view.", img: "scan/scan-ground.webp", at: "centre" },
   { key: "sabi-core", eyebrow: "SABI CORE · The flagship year", title: "A year of building from owned ground.", sub: "Strategy, one to one with DK Jonah.", img: "reset/reset-move-align.webp", at: "centre" },

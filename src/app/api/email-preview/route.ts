@@ -1,4 +1,6 @@
 import {
+  auditWorkbookDelivery,
+  auditWorkbookListFailure,
   paymentNotification,
   resetJoiningLink,
   resetMasterclassInvite,
@@ -49,6 +51,9 @@ const templates = {
   "masterclass-invite-public": () => masterclassPublicInvite({ lumaUrl: "https://luma.com/", unsubscribeUrl: "#" }),
   "masterclass-replay": () =>
     masterclassReplay({ replayUrl: "https://example.com/", pdfUrl: "https://example.com/", unsubscribeUrl: "#" }),
+  "audit-workbook": () => auditWorkbookDelivery({ firstName: "Ebi", pdfUrl: "https://example.com/" }),
+  "audit-workbook-list-failure": () =>
+    auditWorkbookListFailure({ firstName: "Ebi", email: "ebi@example.com", reason: "MailerLite answered 422" }),
   "payment-new": () =>
     paymentNotification({
       product: "The Annual Reset 4.0 (early bird)",

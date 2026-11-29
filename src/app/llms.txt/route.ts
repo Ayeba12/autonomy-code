@@ -90,6 +90,7 @@ export async function GET() {
     link("Personal autonomy and self-leadership", "/method", "the five-pillar method for owning your identity, decisions and direction."),
     link("Identity coaching and clarity coaching", "/autonomy-compass", "the Autonomy Compass finds where ownership went and which pillar to claim first."),
     link("Sustainable productivity and productivity coaching", "/method", "capacity-aware work at a pace real life can keep. Slow first, then precise; the opposite of hustle."),
+    link("Year-end review worksheet", "/audit-workbook", "the Audit workbook: a 28-page PDF for looking at the year you lived, in four phases, before setting any goal for the next."),
     link("Goal setting and action planning; life planning workshops", "/annual-reset", "the Annual Reset workshop each November and December. A quarterly planning workshop, the Quarterly Reset, is planned for March and April 2027."),
     link("Messaging strategy for coaches and consultants", "/services/communication-clarity-audit", "the Communication Clarity Audit, the Offer Clarity Session and the Message pillar."),
     link("Business strategy and practice development for coaches and consultants", "/sabi-core", "SABI CORE, a year of one-to-one strategy, and Knowledge Architecture."),

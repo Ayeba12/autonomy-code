@@ -723,3 +723,69 @@ export const masterclassReplay = ({
     footerReason: "because you registered for the masterclass",
     unsubscribeUrl,
   });
+
+/**
+ * To the reader: the Audit workbook they asked for at /audit-workbook.
+ * Sent by the site the moment the form is submitted. The steps are DK's
+ * own, from "How to do it well" in the workbook.
+ */
+export const auditWorkbookDelivery = ({
+  firstName,
+  pdfUrl,
+}: {
+  firstName: string;
+  pdfUrl: string;
+}): EmailMessage =>
+  build("Your Audit workbook", {
+    preheader: "The download link, and how to begin.",
+    image: {
+      file: "audit-workbook.jpg",
+      alt: "Graphite sketch of an open spiral notebook with a pencil resting across the page",
+    },
+    eyebrow: "The Audit workbook",
+    title: "Your Audit workbook is here.",
+    intro: [
+      `Hi ${firstName},`,
+      "Here is the Audit workbook: four phases and seven parts, to take you through the year you lived, slowly and honestly.",
+    ],
+    button: { label: "Download the workbook", href: pdfUrl },
+    steps: {
+      label: "How to begin",
+      items: [
+        "Print it, and use a pen. Writing by hand slows you down, and that is the point.",
+        "Put each phase in your diary. The whole audit takes about five hours, spread across a week.",
+        "If your week is short, answer the questions marked Essential. That takes about two hours.",
+      ],
+    },
+    outro: ["You are not behind. Sometimes you just have not looked."],
+    signature: ["Slow first, then precise.", "DK Jonah", "The NO GraGra Practice"],
+    note: "You asked for this workbook at theautonomycode.com. If that was not you, you can ignore this email.",
+  });
+
+/** To the practice inbox: a workbook reader did not reach the mailing list. */
+export const auditWorkbookListFailure = ({
+  firstName,
+  email,
+  reason,
+}: {
+  firstName: string;
+  email: string;
+  reason: string;
+}): EmailMessage =>
+  build(`Add ${firstName} to the Audit Workbook group by hand`, {
+    preheader: `${firstName} received the workbook, but MailerLite did not take the address.`,
+    image: {
+      file: "contact-new.jpg",
+      alt: "Graphite sketch of a woman writing one clear line in gold across a sheet, crumpled drafts pushed aside",
+    },
+    eyebrow: "Audit workbook · Mailing list",
+    title: "One reader did not reach MailerLite.",
+    intro: [
+      "The workbook was emailed to this person, but MailerLite did not accept them. Please add them to the Audit Workbook group by hand.",
+    ],
+    rows: filled([
+      { label: "Name", value: firstName },
+      { label: "Email", value: email },
+      { label: "What MailerLite said", value: reason },
+    ]),
+  });
