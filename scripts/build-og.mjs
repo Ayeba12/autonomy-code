@@ -1,7 +1,8 @@
 /**
  * Builds the social share cards (1200×630) into public/images/og/.
  *
- *   node scripts/build-og.mjs
+ *   node scripts/build-og.mjs                  (every card)
+ *   node scripts/build-og.mjs audit-workbook   (only the cards named)
  *
  * One layout in the house style: ivory ground, the site's heading face,
  * a graphite drawing in a rounded card, and the gold thread along the
@@ -21,7 +22,7 @@ const fonts = [
   { name: "Inter", data: font("Inter-500.ttf"), weight: 500, style: "normal" },
 ];
 
-const color = { ink: "#000000", slate: "#454545", paper: "#f3ede0", brand: "#b8893a", hot: "#7a5a22" };
+const color = { ink: "#000000", slate: "#454545", paper: "#f3ede0", paper2: "#ece4d2", brand: "#b8893a", hot: "#7a5a22" };
 const THREAD = "linear-gradient(90deg, #7A5A22, #B8893A 25%, #F0E2B4 50%, #B8893A 75%, #7A5A22)";
 
 /** The main pages. `at` is the sharp crop position for the drawing. */
@@ -29,7 +30,7 @@ const cards = [
   { key: "default", eyebrow: "The NO GraGra Practice", title: "Autonomy is peace, given structure.", sub: "Coaching and strategy with DK Jonah, Knowledge Architect.", img: "home/hero-peace-given-structure.webp", at: "right" },
   { key: "annual-reset", eyebrow: "This year's theme · Standards", title: "The Annual\nReset 4.0", sub: "27 November, 4 and 5 December 2026 · Online", img: "reset/reset-hero.webp", at: "centre" },
   { key: "autonomy-compass", eyebrow: "The door to the practice", title: "The Autonomy\nCompass", sub: "Twenty-five statements. A Claim Intensive. A written Blueprint.", img: "home/tier-scan.webp", at: "left" },
-  { key: "audit-workbook", eyebrow: "The Audit workbook", title: "Look at the year\nyou lived.", sub: "Four phases. Seven parts. A PDF to print.", img: "reset/reset-move-audit.webp", at: "top" },
+  { key: "audit-workbook", eyebrow: "The Audit workbook", title: "Look at the year\nyou lived.", sub: "Four phases. Seven parts. A PDF to print.", fan: ["audit/workbook-page-phase.webp", "audit/workbook-page-snapshot.webp", "audit/workbook-cover.webp"] },
   { key: "method", eyebrow: "The Method", title: "Independence is freedom from. Autonomy is ownership of.", sub: "The five pillars of The Autonomy Code.", img: "method/method-hero.webp", at: "left" },
   { key: "work-together", eyebrow: "Work Together", title: "Find your step.", sub: "The whole menu in one calm view.", img: "scan/scan-ground.webp", at: "centre" },
   { key: "sabi-core", eyebrow: "SABI CORE · The flagship year", title: "A year of building from owned ground.", sub: "Strategy, one to one with DK Jonah.", img: "reset/reset-move-align.webp", at: "centre" },
@@ -54,6 +55,26 @@ const logo = dataUri(await sharp(path.join(root, "public/images/email/logo.png")
 const h = (type, style, children) => ({ type, props: { style, children } });
 
 const titleSize = (title) => (title.includes("\n") ? 72 : title.length > 44 ? 44 : title.length > 30 ? 50 : title.length > 22 ? 58 : title.length > 16 ? 66 : 78);
+
+/**
+ * A document shown as an object: two inside pages fanned behind the cover,
+ * on the deeper ivory. `pages` are data URIs: left page, right page, cover.
+ */
+const sheet = (src, width, left, top, turn, shadow) => ({
+  type: "img",
+  props: {
+    src,
+    width,
+    height: Math.round((width * 1287) / 910),
+    style: { position: "absolute", left, top, width, height: Math.round((width * 1287) / 910), borderRadius: 6, transform: `rotate(${turn}deg)`, boxShadow: shadow },
+  },
+});
+const fan = (pages, width, height) =>
+  h("div", { display: "flex", position: "relative", width, height, borderRadius: 30, overflow: "hidden", backgroundColor: color.paper2 }, [
+    sheet(pages[0], 262, 20, 92, -8, "0 14px 30px rgba(0,0,0,0.16)"),
+    sheet(pages[1], 262, 250, 84, 7, "0 14px 30px rgba(0,0,0,0.16)"),
+    sheet(pages[2], 286, 123, 68, 0, "0 26px 50px rgba(0,0,0,0.38)"),
+  ]);
 
 const card = (c, art, W = 1200, H = 630) =>
   h("div", { width: W, height: H, display: "flex", flexDirection: "column", backgroundColor: color.paper, fontFamily: "Inter" }, [
@@ -80,7 +101,9 @@ const card = (c, art, W = 1200, H = 630) =>
       ]),
       // The drawing
       h("div", { display: "flex", flex: 1, borderRadius: 30, overflow: "hidden" }, [
-        { type: "img", props: { src: art, width: W - 668, height: H - 90, style: { width: W - 668, height: H - 90, borderRadius: 30 } } },
+        Array.isArray(art)
+          ? fan(art, W - 668, H - 90)
+          : { type: "img", props: { src: art, width: W - 668, height: H - 90, style: { width: W - 668, height: H - 90, borderRadius: 30 } } },
       ]),
     ]),
     // The gold thread
@@ -89,17 +112,22 @@ const card = (c, art, W = 1200, H = 630) =>
 
 const outDir = path.join(root, "public/images/og");
 fs.mkdirSync(outDir, { recursive: true });
+/** Only the cards named on the command line, or all of them. */
+const only = process.argv.slice(2);
 for (const c of cards) {
-  const art = dataUri(
-    // Cover a little larger than the frame, then take the middle, so the
-    // darker paper edges some scans carry stay out of the card.
-    await sharp(path.join(root, "public/images", c.img))
-      .resize(1224, 1260, { fit: "cover", position: c.at })
-      .extract({ left: 80, top: c.at === "top" ? 40 : 82, width: 1064, height: 1096 })
-      .jpeg({ quality: 88 })
-      .toBuffer(),
-    "jpeg",
-  );
+  if (only.length && !only.includes(c.key)) continue;
+  const art = c.fan
+    ? await Promise.all(c.fan.map(async (file) => dataUri(await sharp(path.join(root, "public/images", file)).resize({ width: 600 }).png().toBuffer(), "png")))
+    : dataUri(
+        // Cover a little larger than the frame, then take the middle, so the
+        // darker paper edges some scans carry stay out of the card.
+        await sharp(path.join(root, "public/images", c.img))
+          .resize(1224, 1260, { fit: "cover", position: c.at })
+          .extract({ left: 80, top: c.at === "top" ? 40 : 82, width: 1064, height: 1096 })
+          .jpeg({ quality: 88 })
+          .toBuffer(),
+        "jpeg",
+      );
   const png = Buffer.from(await new ImageResponse(card(c, art), { width: 1200, height: 630, fonts }).arrayBuffer());
   const info = await sharp(png).jpeg({ quality: 88, mozjpeg: true }).toFile(path.join(outDir, `${c.key}.jpg`));
   console.log(`${c.key}.jpg ${Math.round(info.size / 1024)}KB`);
@@ -109,7 +137,7 @@ for (const c of cards) {
  * One general-purpose social preview at 1280×640, the size GitHub and
  * most link previews ask for when an image is uploaded by hand.
  */
-{
+if (!only.length) {
   const c = cards[0];
   const art = dataUri(
     await sharp(path.join(root, "public/images", c.img))
