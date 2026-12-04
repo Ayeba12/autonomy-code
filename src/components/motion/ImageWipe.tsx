@@ -12,6 +12,8 @@ interface ImageWipeProps {
   delay?: number;
   /** Preload the image (hero/LCP only). */
   preload?: boolean;
+  /** Serve the file as-is (small images gain nothing from resizing). */
+  unoptimized?: boolean;
   className?: string;
 }
 
@@ -25,6 +27,7 @@ export const ImageWipe = ({
   trigger = "view",
   delay = 0.3,
   preload = false,
+  unoptimized = false,
   className = "",
 }: ImageWipeProps) => {
   const reduced = useReducedMotion();
@@ -36,6 +39,7 @@ export const ImageWipe = ({
       width={240}
       height={96}
       preload={preload}
+      unoptimized={unoptimized}
       className={`h-[0.72em] w-auto max-w-none rounded-full object-cover ${className}`}
     />
   );

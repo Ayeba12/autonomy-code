@@ -14,6 +14,7 @@ export const Logo = ({ tone = "dark", className = "" }: LogoProps) => (
     width={323}
     height={148}
     preload
+    unoptimized
     className={`h-16 w-auto max-md:h-12 ${className}`}
   />
 );

@@ -62,12 +62,13 @@ export const Button = ({
           alt=""
           width={64}
           height={64}
+          unoptimized
           className="size-8 rounded-full object-cover"
         />
       )}
       <span>{children}</span>
       {arrow && (
-        <Image src={arrowIcon[variant]} alt="" width={16} height={16} className="size-4" />
+        <Image src={arrowIcon[variant]} alt="" width={16} height={16} unoptimized className="size-4" />
       )}
     </span>
   );

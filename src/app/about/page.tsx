@@ -270,7 +270,7 @@ const AboutPage = async () => {
             <Reveal className="text-center">
               <h2 className="mx-auto max-w-[880px] text-h2">
                 From hidden captivity to{" "}
-                <ImageWipe src="/images/home/five-pillars-sketch.webp" alt="" />{" "}
+                <ImageWipe src="/images/home/five-pillars-sketch.webp" alt="" unoptimized />{" "}
                 owned ground. Walked first, then taught.
               </h2>
             </Reveal>
@@ -399,6 +399,7 @@ const AboutPage = async () => {
                           alt=""
                           width={64}
                           height={64}
+                          unoptimized
                           className="size-16"
                         />
                       </div>

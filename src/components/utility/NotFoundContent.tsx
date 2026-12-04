@@ -16,6 +16,7 @@ export const NotFoundContent = () => (
       <section className="relative flex min-h-svh items-center overflow-hidden bg-ink">
         <Image
           src="/images/404-image.webp"
+          unoptimized
           alt=""
           fill
           sizes="100vw"

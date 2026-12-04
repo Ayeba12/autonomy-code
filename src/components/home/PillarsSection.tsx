@@ -21,6 +21,7 @@ export const PillarsSection = ({ pillars }: { pillars: Pillar[] }) => (
               alt=""
               width={240}
               height={144}
+              unoptimized
               className="h-16 w-28 rounded-full object-cover max-md:h-10 max-md:w-16"
             />
             <h2 className="text-h2">Pillars</h2>
